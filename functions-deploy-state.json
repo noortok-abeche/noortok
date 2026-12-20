@@ -1,0 +1,21 @@
+{
+  "projectId": "71831541",
+  "functions": {
+    "agora-token": {
+      "hasChanged": false,
+      "hash": "ed84031ed2c9803ce9e21720ce05dd81294a113b898f2613683119e3a2f9fdca"
+    },
+    "moderate-video": {
+      "hasChanged": false,
+      "hash": "372c5d64107e19e0a9b6211b41b9faf8deb765af71f1a9c18784e7782c6eba6c"
+    },
+    "reset-password": {
+      "hasChanged": false,
+      "hash": "da887ff6a3ad079721cdcc153ccc7a4c2c8f36647978e3ac7471849bf13d71d9"
+    },
+    "admin-copilot": {
+      "hasChanged": false,
+      "hash": "0c1eca7697c4755bbcbdfbfc924d816075e675b9846720ddee9712898a3822b8"
+    }
+  }
+}

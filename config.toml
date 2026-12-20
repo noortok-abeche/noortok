@@ -1,0 +1,11 @@
+[functions.agora-token]
+verify_jwt = true
+
+[functions.moderate-video]
+verify_jwt = true
+
+[functions.reset-password]
+verify_jwt = false
+
+[functions.admin-copilot]
+verify_jwt = true
