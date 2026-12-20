@@ -1,0 +1,26 @@
+{
+  "name": "NoorTok - TikTok Tchadien",
+  "short_name": "NoorTok",
+  "description": "Partagez et découvrez des vidéos halal depuis le Tchad et partout dans le monde.",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "lang": "ar",
+  "categories": ["entertainment", "social", "video"],
+  "icons": [
+    {
+      "src": "/15b3c183-9f59-4f16-a00b-721276c15cd1.jpeg",
+      "sizes": "256x256",
+      "type": "image/jpeg",
+      "purpose": "any"
+    },
+    {
+      "src": "/15b3c183-9f59-4f16-a00b-721276c15cd1.jpeg",
+      "sizes": "256x256",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ]
+}
