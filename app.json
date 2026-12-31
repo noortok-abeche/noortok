@@ -1,0 +1,59 @@
+{
+  "expo": {
+    "name": "NoorTok",
+    "slug": "noortok",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "scheme": "noortok",
+    "userInterfaceStyle": "dark",
+    "splash": {
+      "backgroundColor": "#000000",
+      "resizeMode": "contain",
+      "image": "./assets/splash.png"
+    },
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.noortok.app",
+      "config": {
+        "googleMobileAdsAppId": "ca-app-pub-5294817198556654~9115695772"
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#000000"
+      },
+      "package": "com.noortok.app",
+      "config": {
+        "googleMobileAdsAppId": "ca-app-pub-5294817198556654~9115695772"
+      }
+    },
+    "plugins": [
+      [
+        "react-native-google-mobile-ads",
+        {
+          "androidAppId": "ca-app-pub-5294817198556654~9115695772",
+          "iosAppId": "ca-app-pub-5294817198556654~9115695772",
+          "skAdNetworkItems": false,
+          "userTrackingUsageDescription": "يستخدم NoorTok هذا الإذن لتقديم إعلانات أكثر ملاءمة لك."
+        }
+      ],
+      [
+        "expo-build-properties",
+        {
+          "ios": {
+            "useFrameworks": "static"
+          },
+          "android": {
+            "minSdkVersion": 24
+          }
+        }
+      ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": ""
+      }
+    }
+  }
+}

@@ -1,100 +1,72 @@
-import { Home, Compass, Plus, Inbox, UserRound } from 'lucide-react';
+import { useState } from 'react';
+import { View, TouchableOpacity, StyleSheet, Text } from 'react-native';
+import { Home, Search, Plus, MessageCircle, User } from '@/components/Icons';
 
-export type TabView = 'feed' | 'explore' | 'inbox' | 'profile';
+export type Tab = 'feed' | 'explore' | 'create' | 'inbox' | 'profile';
 
 type BottomNavProps = {
-  active: TabView;
-  onNavigate: (view: TabView) => void;
-  onUpload: () => void;
-  isGuest?: boolean;
+  active: Tab;
+  onNavigate: (tab: Tab) => void;
+  onCreate: () => void;
   inboxBadge?: number;
 };
 
-const GOLD = '#FFD700';
-const INACTIVE = '#9ca3af';
-
-export function BottomNav({ active, onNavigate, onUpload, isGuest = false, inboxBadge = 0 }: BottomNavProps) {
+export function BottomNav({ active, onNavigate, onCreate, inboxBadge = 0 }: BottomNavProps) {
   return (
-    <div
-      className="fixed bottom-0 left-0 right-0 z-[9999]"
-      style={{
-        height: 'calc(56px + env(safe-area-inset-bottom))',
-        paddingBottom: 'env(safe-area-inset-bottom)',
-        background: 'rgba(0,0,0,0.95)',
-        backdropFilter: 'blur(12px)',
-        borderTop: '1px solid rgba(255,215,0,0.2)',
-      }}
-    >
-      <div className="mx-auto flex h-full max-w-md items-center justify-around px-2">
-        {/* Accueil */}
-        <button
-          onClick={() => onNavigate('feed')}
-          className="flex flex-col items-center gap-0.5 active:scale-90 transition-transform"
-        >
-          <Home
-            className="h-6 w-6"
-            style={{ color: active === 'feed' ? GOLD : INACTIVE }}
-            fill={active === 'feed' ? GOLD : 'none'}
-          />
-          <span className="text-[10px] font-semibold" style={{ color: active === 'feed' ? GOLD : INACTIVE }}>
-            الرئيسية
-          </span>
-        </button>
+    <View style={styles.container}>
+      <TabButton icon={Home} label="الرئيسية" active={active === 'feed'} onPress={() => onNavigate('feed')} />
+      <TabButton icon={Search} label="استكشاف" active={active === 'explore'} onPress={() => onNavigate('explore')} />
 
-        {/* استكشاف */}
-        <button
-          onClick={() => onNavigate('explore')}
-          className="flex flex-col items-center gap-0.5 active:scale-90 transition-transform"
-        >
-          <Compass className="h-6 w-6" style={{ color: active === 'explore' ? GOLD : INACTIVE }} />
-          <span className="text-[10px] font-semibold" style={{ color: active === 'explore' ? GOLD : INACTIVE }}>
-            استكشاف
-          </span>
-        </button>
+      <TouchableOpacity style={styles.createButton} onPress={onCreate} activeOpacity={0.85}>
+        <Plus color="#fff" size={28} />
+      </TouchableOpacity>
 
-        {/* Center + button */}
-        <button
-          onClick={onUpload}
-          aria-label="Créer"
-          className="flex items-center justify-center rounded-xl active:scale-90 transition-transform"
-          style={{
-            width: '56px',
-            height: '36px',
-            background: 'linear-gradient(90deg, #25F4EE, white, #FE2C55)',
-            borderLeft: '4px solid #FFD700',
-            borderRight: '4px solid #FFD700',
-          }}
-        >
-          <Plus className="h-6 w-6 text-black" strokeWidth={3} />
-        </button>
-
-        {/* Boîte */}
-        <button
-          onClick={() => isGuest ? onUpload() : onNavigate('inbox')}
-          className="relative flex flex-col items-center gap-0.5 active:scale-90 transition-transform"
-        >
-          <Inbox className="h-6 w-6" style={{ color: active === 'inbox' ? GOLD : INACTIVE }} />
-          {inboxBadge > 0 && (
-            <span className="absolute -top-1.5 left-1/2 ml-1 min-w-[18px] h-[18px] px-1 rounded-full bg-[#FE2C55] text-white text-[10px] font-bold flex items-center justify-center animate-fade-in">
-              {inboxBadge > 99 ? '99+' : inboxBadge}
-            </span>
-          )}
-          <span className="text-[10px] font-semibold" style={{ color: active === 'inbox' ? GOLD : INACTIVE }}>
-            الوارد
-          </span>
-        </button>
-
-        {/* Profil */}
-        <button
-          onClick={() => isGuest ? onUpload() : onNavigate('profile')}
-          className="flex flex-col items-center gap-0.5 active:scale-90 transition-transform"
-        >
-          <UserRound className="h-6 w-6" style={{ color: active === 'profile' ? GOLD : INACTIVE }} />
-          <span className="text-[10px] font-semibold" style={{ color: active === 'profile' ? GOLD : INACTIVE }}>
-            الملف
-          </span>
-        </button>
-      </div>
-    </div>
+      <TabButton icon={MessageCircle} label="الرسائل" active={active === 'inbox'} onPress={() => onNavigate('inbox')} badge={inboxBadge} />
+      <TabButton icon={User} label="حسابي" active={active === 'profile'} onPress={() => onNavigate('profile')} />
+    </View>
   );
 }
+
+function TabButton({
+  icon: Icon, label, active, onPress, badge,
+}: { icon: typeof Home; label: string; active: boolean; onPress: () => void; badge?: number }) {
+  return (
+    <TouchableOpacity style={styles.tabButton} onPress={onPress} activeOpacity={0.7}>
+      <View>
+        <Icon color={active ? '#FF7A00' : '#888'} size={24} strokeWidth={active ? 2.6 : 2} />
+        {badge ? (
+          <View style={styles.badge}>
+            <Text style={styles.badgeText}>{badge > 99 ? '99+' : badge}</Text>
+          </View>
+        ) : null}
+      </View>
+      <Text style={[styles.tabLabel, { color: active ? '#FF7A00' : '#888' }]}>{label}</Text>
+    </TouchableOpacity>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flexDirection: 'row',
+    backgroundColor: '#0a0a0a',
+    borderTopWidth: StyleSheet.hairlineWidth,
+    borderTopColor: 'rgba(255,255,255,0.08)',
+    paddingBottom: 8,
+    paddingTop: 8,
+  },
+  tabButton: { flex: 1, alignItems: 'center', gap: 3 },
+  tabLabel: { fontSize: 10, fontWeight: '700' },
+  createButton: {
+    width: 44, height: 30, borderRadius: 8,
+    backgroundColor: '#FF7A00',
+    alignItems: 'center', justifyContent: 'center',
+    marginTop: 4, marginHorizontal: 6,
+  },
+  badge: {
+    position: 'absolute', right: -10, top: -4,
+    backgroundColor: '#FE2C55', borderRadius: 9,
+    minWidth: 18, height: 18, paddingHorizontal: 4,
+    alignItems: 'center', justifyContent: 'center',
+  },
+  badgeText: { color: '#fff', fontSize: 10, fontWeight: '800' },
+});
